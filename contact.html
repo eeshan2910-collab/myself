@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Contact | Eeshan Arambolkar</title>
+</head>
+<body>
+
+<div class="project-header">
+    <h1>Contact</h1>
+    <p><a href="index.html" style="color:#fff; text-decoration:underline;">Back to Home</a></p>
+</div>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="achievements.html">Achievements</a>
+    <a href="hobbies.html">Hobbies</a>
+    <a href="contact.html">Contact</a>
+    <a href="references.html">References</a>
+</nav>
+
+<div class="page-content">
+
+<nav class="internal-nav">
+    <a href="#contact">Contact Info</a>
+    <a href="#message">Send A Message</a>
+</nav>
+
+<section id="contact">
+    <h2>Contact Info</h2>
+
+    <div style="display:flex; gap:24px; flex-wrap:wrap; align-items:flex-start; justify-content:center;">
+        <div style="max-width:420px; background:#fff; padding:18px; border-radius:8px; box-shadow:0 4px 14px rgba(0,0,0,0.06);">
+            <h3>Personal Details</h3>
+            <p><strong>Name:</strong> Eeshan Arambolkar</p>
+            <p><strong>School:</strong> Green Meadows School</p>
+            <p><strong>Class:</strong> 10 (Tenth)</p>
+            <p><strong>Roll No:</strong> 12 (Twelve)</p>
+        </div>
+
+        <div style="max-width:420px; background:#fff; padding:18px; border-radius:8px; box-shadow:0 4px 14px rgba(0,0,0,0.06);">
+            <h3>Contact Details</h3>
+                <p><strong>Email (personal):</strong> <a class="no-underline-link" href="mailto:youremail@example.com">eeshan2910@gmail.com</a></p>
+                <p><strong>Email (school):</strong> <a class="no-underline-link" href="mailto:school@example.com">20190516@greenmeadowsschool.in</a></p>
+                <p><strong>Phone:</strong> <a class="no-underline-link" href="tel:+911234567890">+91 91561 45053</a></p>
+            <p><strong>Address:</strong> Goa, India</p>
+        </div>
+    </div>
+</section>
+
+<section id="message">
+    <h2>Send A Message</h2>
+        <div style="margin-top:18px; max-width:760px; margin-left:auto; margin-right:auto;">
+        <form id="contactForm">
+            <label for="cname">Your name</label><br>
+            <input id="cname" name="name" type="text" placeholder="Your name" style="width:100%; padding:8px; margin:6px 0;" required>
+
+            <label for="cemail">Your email</label><br>
+            <input id="cemail" name="email" type="email" placeholder="youremail@example.com" style="width:100%; padding:8px; margin:6px 0;" required>
+
+            <label for="csubject">Subject</label><br>
+            <input id="csubject" name="subject" type="text" placeholder="Short subject" style="width:100%; padding:8px; margin:6px 0;">
+
+            <label for="cmsg">Message</label><br>
+            <textarea id="cmsg" name="message" rows="5" placeholder="Write your message..." style="width:100%; padding:8px; margin:6px 0;" required></textarea>
+
+            <div style="display:flex; gap:8px;">
+                <button type="submit" style="background:#1f4e79; color:#fff; padding:8px 12px; border:none; border-radius:6px; cursor:pointer;">Send</button>
+                <button type="reset" style="background:#e0e6eb; color:#1f4e79; padding:8px 12px; border:none; border-radius:6px; cursor:pointer;">Reset</button>
+            </div>
+        </form>
+        <p style="font-size:13px; color:#555; margin-top:8px;"></p>
+    </div>
+</section>
+
+<!-- Lightbox shared for this page -->
+<div id="lightbox" class="lightbox hidden" aria-hidden="true">
+    <div class="lightbox-inner" role="dialog" aria-modal="true">
+        <button class="lb-close" aria-label="Close">&times;</button>
+        <button class="lb-prev" aria-label="Previous">&#10094;</button>
+        <div class="lb-frame">
+            <img class="lb-image" src="" alt="">
+            <div class="lb-caption"></div>
+        </div>
+        <button class="lb-next" aria-label="Next">&#10095;</button>
+        <div class="lb-thumbs"></div>
+    </div>
+    <div class="lightbox-backdrop" data-close></div>
+</div>
+
+<script src="gallery.js"></script>
+
+<script>
+// Mailto + JS handler for the contact form
+document.addEventListener('DOMContentLoaded', function () {
+    var form = document.getElementById('contactForm');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('cname').value || '';
+        var email = document.getElementById('cemail').value || '';
+        var message = document.getElementById('cmsg').value || '';
+
+        var userSub = (document.getElementById('csubject') && document.getElementById('csubject').value) || '';
+        var subject = '[Computer Project] ' + (userSub ? userSub + ' — ' : '') + 'Message from ' + (name || email || 'Website visitor');
+        var body = 'Name: ' + name + '\n' + 'Email: ' + email + '\n\n' + message;
+
+        // recipient - replace with your real email if needed
+        var recipient = 'youremail@example.com';
+        var mailto = 'mailto:' + encodeURIComponent(recipient)
+            + '?subject=' + encodeURIComponent(subject)
+            + '&body=' + encodeURIComponent(body);
+
+        // open user's mail client
+        window.location.href = mailto;
+    });
+});
+</script>
+
+</div>
+
+<footer>
+    © 2025 | Eeshan Arambolkar
+</footer>
+
+</body>
+</html>
